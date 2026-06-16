@@ -1,0 +1,71 @@
+#controles ul {
+  list-style-type: none;
+  padding: 0;
+  transform: translateX(-80%);
+}
+
+#controles ul:hover {
+  transform: translateX(0);
+}
+
+/* Exercício 1: Criar uma transição para quando o mouse estiver em cima dos
+ * botões play/stop (para que o elemento se revele lentamente)
+ */
+#controles ul {
+  transition: transform 500ms;
+
+}
+
+/*
+ * Exercício 2: Você deve implementar uma metáfora visual para cada um dos 4
+ * estados dos animais. Algumas *sugestões*:
+ *   - com-fome: animal piscando (opacidade variando)
+ *   - satisfeito: uma borda verde no animal e o animal fica girando de alegria
+ *   - foi-incomodado: animal fica pulsando (grande/pequeno) e com uma borda
+ *   - atacando: animal dá um salto e cresce, com uma borda vermelha
+ *
+ * O tempo que um animal fica em cada situação é:
+ *   - com-fome: pelo menos 4 segundos
+ *   - satisfeito: 1 segundo
+ *   - foi-incomodado: 1 segundo
+ *   - atacando: 1 segundo
+ */
+.com-fome {
+  animation: yumy 500ms ease-in-out 0s 10 alternate;
+}
+
+@keyframes yumy {
+  0% {opacity: 0; } 50% {opacity: 0.7;}
+  70% {opacity: 0.1;} 100% {opacity: 1;}
+}
+.satisfeito {
+  animation: yayy 500ms ease-in-out 100ms 1;
+}
+@keyframes yayy {
+  from { transform: rotate(0deg); }  
+  to   { transform: rotate(360deg); } 
+}
+.foi-incomodado {
+animation: hum 500ms ease-in-out 100ms 8 alternate;
+}
+@keyframes hum {
+  0% { transform: rotate(0deg); } 
+  50% { transform: rotate(-45deg); }
+  100%   { transform: rotate(45deg); } 
+}
+
+.atacando {
+animation: oh 500ms ease-in-out 100ms 10 alternate;
+}
+@keyframes oh {
+  0% { transform:scale(1); } 
+  100%   { transform: scale(67); } 
+}
+
+/* Desafio 2: para efeito 3D, precisa
+ * configurar o perspective do pai do .animal 
+ *
+ */
+.container-animal {
+
+}
